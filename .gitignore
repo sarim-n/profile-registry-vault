@@ -1,0 +1,14 @@
+# Dependency directories
+node_modules/
+
+# Local databases
+database.sqlite
+database.sqlite-journal
+
+# Uploaded user content (keep the folder structure, but ignore the images)
+public/uploads/*
+!public/uploads/.gitkeep
+
+# Operating system files
+.DS_Store
+Thumbs.db

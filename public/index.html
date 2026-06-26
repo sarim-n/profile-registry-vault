@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile Registry & Vault</title>
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="glow-container">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+    </div>
+
+    <main class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo">
+                <i class="fa-solid fa-database logo-icon"></i>
+                <h1>Vault<span>Registry</span></h1>
+            </div>
+            <p class="subtitle">Securely capture, store, and display profiles with structured SQLite data storage.</p>
+        </header>
+
+        <!-- Main Content Area -->
+        <div class="grid-layout">
+            <!-- Form Section -->
+            <section class="card form-section">
+                <h2 class="section-title"><i class="fa-solid fa-user-plus"></i> Add Profile</h2>
+                <form id="profileForm" enctype="multipart/form-data" novalidate>
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <div class="input-wrapper">
+                            <i class="fa-regular fa-user input-icon"></i>
+                            <input type="text" id="name" name="name" placeholder="John Doe" required autocomplete="off">
+                        </div>
+                        <span class="error-msg" id="nameError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <div class="input-wrapper">
+                            <i class="fa-regular fa-envelope input-icon"></i>
+                            <input type="email" id="email" name="email" placeholder="john@example.com" required autocomplete="off">
+                        </div>
+                        <span class="error-msg" id="emailError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="bio">Short Biography</label>
+                        <div class="input-wrapper">
+                            <i class="fa-regular fa-pen-to-square input-icon text-area-icon"></i>
+                            <textarea id="bio" name="bio" rows="3" placeholder="Tell us a bit about yourself..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Profile Image</label>
+                        <div class="dropzone" id="dropzone">
+                            <input type="file" id="imageInput" name="image" accept="image/*" required>
+                            <div class="dropzone-content" id="dropzoneContent">
+                                <i class="fa-solid fa-cloud-arrow-up upload-icon"></i>
+                                <p class="primary-text">Drag & drop or click to upload</p>
+                                <p class="secondary-text">Supports JPEG, PNG, WEBP & GIF (Max 5MB)</p>
+                            </div>
+                            <div class="preview-container" id="previewContainer" style="display: none;">
+                                <img src="" alt="Preview" id="imagePreview">
+                                <button type="button" class="remove-btn" id="removeImageBtn" title="Remove image">
+                                    <i class="fa-solid fa-trash-can"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <span class="error-msg" id="imageError"></span>
+                    </div>
+
+                    <button type="submit" class="submit-btn" id="submitBtn">
+                        <span class="btn-text">Save Profile</span>
+                        <i class="fa-solid fa-arrow-right btn-icon"></i>
+                    </button>
+                </form>
+            </section>
+
+            <!-- Display List Section -->
+            <section class="card list-section">
+                <div class="list-header">
+                    <h2 class="section-title"><i class="fa-solid fa-address-book"></i> Registry Database</h2>
+                    <span class="db-badge"><i class="fa-solid fa-circle"></i> SQLite Active</span>
+                </div>
+                
+                <div class="users-list" id="usersList">
+                    <!-- Loading state -->
+                    <div class="loading-state">
+                        <i class="fa-solid fa-spinner fa-spin-pulse loader"></i>
+                        <p>Querying SQLite database...</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Toast Notification Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
